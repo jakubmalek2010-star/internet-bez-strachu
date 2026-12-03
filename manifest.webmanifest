@@ -1,0 +1,15 @@
+{
+  "name": "Internet bez strachu",
+  "short_name": "Bez strachu",
+  "description": "Poradnik dla seniorów: smartfon i internet krok po kroku. Jakub Małek i Radek Hojdak, 3b – projekt społeczny.",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

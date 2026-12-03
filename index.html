@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internet bez strachu by Jakub Małek i Radek Hojdak 3b – projekt społeczny</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bez strachu">
+<meta name="description" content="Poradnik dla seniorów: smartfon i internet krok po kroku.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: spokojny, cierpliwy, jak dobry nauczyciel – zero żargonu, krótkie zdania
+   IDEA: duży, drukowany poradnik „krok po kroku” z biblioteki osiedlowej
+   PICTURE: wielki telefon z podpisanymi ikonami – pierwsza lekcja w jednym obrazku
+   COLOUR and TYPE: czerń, grafit i biel – elegancko i minimalistycznie; Atkinson Hyperlegible (krój dla słabowidzących)
+   LAYOUT: tytuł + telefon, duże przyciski działów, numerowane kroki, quiz, słowniczek */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d0d0e);--ink:light-dark(#111111,#f3f3f1);--soft:light-dark(#4d4d52,#b4b4b8);
+--blue:light-dark(#111111,#f3f3f1);--blueBg:light-dark(#f2f2f1,#1b1b1d);--band:#111111;
+--acc:light-dark(#9e1c1c,#ff8f8f);--accBg:light-dark(#f7f0ef,#241616);--line:light-dark(#dcdcdc,#2e2e31);
+--ok:light-dark(#1f5f3a,#8fd6a8);--okBg:light-dark(#eef5f0,#142219);--fs:20px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--bandInk:#fff;--bandSoft:#b4b4b8;--tileLine:#5a5a5e;--scr1:#3a3a3e;--scr2:#151517;--hov:#fff;--hovInk:#111}
+:root[data-motyw=noc]{color-scheme:dark;--bg:#0d0d0e;--ink:#f3f3f1;--soft:#b4b4b8;--blue:#f3f3f1;--blueBg:#1b1b1d;--band:#000;--acc:#ff8f8f;--accBg:#241616;--line:#2e2e31;--ok:#8fd6a8;--okBg:#142219}
+:root[data-motyw=niebieski]{color-scheme:light;--bg:#fff;--ink:#151820;--soft:#4a5060;--blue:#1f4fd1;--blueBg:#eaf0ff;--band:#1f4fd1;--acc:#d9432c;--accBg:#fff0ec;--line:#d5dae4;--ok:#1d7a46;--okBg:#e7f6ee;--bandSoft:#dbe5ff;--tileLine:#9fb6f5;--scr1:#3d6cf0;--scr2:#173fb0;--hovInk:#1f4fd1}
+:root[data-motyw=cieply]{color-scheme:light;--bg:#f7f1e6;--ink:#2b2118;--soft:#5e5044;--blue:#5a3e2b;--blueBg:#efe4d2;--band:#3b2a1e;--acc:#a2322a;--accBg:#f6e3dc;--line:#ddd0bb;--ok:#2f6b3a;--okBg:#e5efdf;--bandSoft:#d9c9b4;--tileLine:#7a6553;--scr1:#6b4c36;--scr2:#3b2a1e;--hovInk:#3b2a1e}
+:root[data-motyw=kontrast]{color-scheme:dark;--bg:#000;--ink:#ffe600;--soft:#fff;--blue:#ffe600;--blueBg:#1a1a00;--band:#000;--acc:#ff7070;--accBg:#2a0000;--line:#fff;--ok:#6dff8a;--okBg:#002a0a;--bandInk:#ffe600;--bandSoft:#fff;--tileLine:#ffe600;--scr1:#222;--scr2:#000;--hov:#ffe600;--hovInk:#000}
+.motywy{display:flex;gap:8px;align-items:center;font-size:.85rem;flex-wrap:wrap}
+.sw{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;border:2px solid var(--line);background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}
+.sw[aria-pressed=true]{border:3px solid var(--ink);outline:2px solid var(--bg);outline-offset:-5px;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}
+.tools{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+*{box-sizing:border-box;min-width:0}
+html{font-size:var(--fs);scroll-padding-top:90px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(2.1rem,5vw,3.1rem)}h2{font-size:clamp(1.6rem,3.4vw,2.2rem)}h3{font-size:1.2rem}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ink);padding:10px max(5vw,16px)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.logo{font-weight:700;font-size:1.15rem;text-decoration:none;color:var(--ink)}
+.logo small{display:block;font-weight:400;font-size:.7rem;color:var(--soft);line-height:1.3}
+.size{display:flex;gap:6px;align-items:center;font-size:.85rem}
+button,.btn{font:inherit;min-height:52px;border-radius:4px;border:1.5px solid var(--blue);background:var(--bg);color:var(--blue);padding:8px 16px;cursor:pointer;font-weight:700}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
+button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.lead{font-size:1.2rem;color:var(--soft);max-width:34em}
+.phone{width:100%;max-width:400px;justify-self:center}
+.phone text{font-family:"Atkinson Hyperlegible",Verdana,sans-serif}
+.menu{background:var(--band);color:var(--bandInk);border-block:1px solid #2e2e31}
+.menu h2{color:var(--bandInk)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.tiles a{display:block;background:transparent;color:var(--bandInk);border:1px solid var(--tileLine);text-decoration:none;border-radius:4px;padding:18px 20px;font-weight:700;font-size:1.15rem;min-height:96px}
+.tiles a span{display:block;font-weight:400;font-size:.85rem;color:var(--bandSoft);margin-top:4px}
+.tiles a:hover,.tiles a:focus-visible{background:var(--hov);color:var(--hovInk);outline:none}.tiles a:hover span,.tiles a:focus-visible span{color:var(--hovInk)}
+section.band{border-bottom:1px solid var(--line)}
+.intro{font-size:1.1rem;color:var(--soft);max-width:40em}
+details{border:0;border-top:1px solid var(--line);border-radius:0;margin:14px 0;background:var(--bg)}
+details[open]{border-top-color:var(--ink)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:1.15rem;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:64px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.6rem;font-weight:400;line-height:1;width:1.6rem;text-align:center;flex:none}
+details[open] summary::after{content:"−"}
+.body{padding:0 0 22px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:10px 0 10px 3.2rem;border-top:1px solid var(--line)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--blue);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.tip{background:var(--blueBg);border-radius:4px;padding:12px 16px;margin-top:12px}
+.warn{background:var(--accBg);border-left:3px solid var(--acc);border-radius:0;padding:14px 18px;margin:12px 0}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:20px 0}
+.rule{border-top:2px solid var(--ink);padding:16px 0}
+.rule b{display:block;font-size:1.1rem;color:var(--ink);margin-bottom:4px}
+.quiz{border:1px solid var(--ink);border-radius:4px;padding:20px 22px;max-width:760px}
+.q{font-size:1.15rem;font-weight:700;min-height:3em}
+.qa{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.qa button{flex:1 1 200px}
+.res{border-radius:4px;padding:12px 16px;display:none}
+.res.ok{display:block;background:var(--okBg);color:var(--ok)}.res.bad{display:block;background:var(--accBg);color:var(--acc)}
+.res p{color:var(--ink);margin:.3em 0 0}
+.count{color:var(--soft);font-size:.85rem}
+dl{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:0;margin:0}
+dt,dd{padding:12px 0;border-top:1px solid var(--line);margin:0}
+dt{font-weight:700;padding-right:16px}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{border-top:2px solid var(--ink);padding:18px 0}
+.big{font-size:2.8rem;font-weight:700;color:var(--ink);line-height:1;white-space:nowrap}
+footer{padding:28px max(5vw,16px);color:var(--soft);font-size:.85rem}
+.note{font-size:.8rem;color:var(--soft)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.phone{max-width:300px}dl{grid-template-columns:1fr}dt{padding-bottom:0}dd{border-top:0;padding-top:2px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#start">Internet bez strachu<small>by Jakub Małek i Radek Hojdak · 3b · projekt społeczny</small></a>
+  <div class="tools">
+  <div class="motywy" role="group" aria-label="Motyw kolorystyczny">
+    <span>Motyw:</span>
+    <button class="sw" data-m="grafit" title="Grafitowy" aria-label="Motyw grafitowy" style="--a:#fff;--b:#111"></button>
+    <button class="sw" data-m="noc" title="Ciemny" aria-label="Motyw ciemny" style="--a:#0d0d0e;--b:#5a5a5e"></button>
+    <button class="sw" data-m="niebieski" title="Niebieski" aria-label="Motyw niebieski" style="--a:#fff;--b:#1f4fd1"></button>
+    <button class="sw" data-m="cieply" title="Ciepły" aria-label="Motyw ciepły" style="--a:#f7f1e6;--b:#5a3e2b"></button>
+    <button class="sw" data-m="kontrast" title="Wysoki kontrast" aria-label="Motyw wysoki kontrast: żółte litery na czarnym tle" style="--a:#000;--b:#ffe600"></button>
+  </div>
+  <div class="size" role="group" aria-label="Wielkość liter">
+    <span>Litery:</span>
+    <button data-fs="20" aria-label="Litery normalne">A</button>
+    <button data-fs="24" aria-label="Litery duże" style="font-size:1.1em">A+</button>
+    <button data-fs="28" aria-label="Litery bardzo duże" style="font-size:1.25em">A++</button>
+  </div>
+  </div>
+</div></header>
+
+<main id="start">
+<div class="band hero"><div class="wrap">
+  <div>
+    <h1>Smartfon i internet – spokojnie, krok po kroku</h1>
+    <p class="lead">Prosty poradnik dla seniorów. Bez trudnych słów i bez pośpiechu. Wybierz temat i czytaj po jednym kroku. Niczego nie zepsujesz – telefon zawsze można spokojnie wyłączyć i włączyć.</p>
+    <p class="lead">Litery są za małe? Kliknij <b>A+</b> lub <b>A++</b> na górze strony. Kolorowe kółka obok zmieniają wygląd strony – np. <b>wysoki kontrast</b> (żółte litery na czarnym tle) jest najłatwiejszy do czytania przy słabszym wzroku.</p>
+  </div>
+  <svg class="phone" viewBox="0 0 400 520" role="img" aria-label="Rysunek telefonu z podpisanymi ikonami: Telefon, Wiadomości, Aparat, Internet">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--scr1)"/><stop offset="1" style="stop-color:var(--scr2)"/></linearGradient></defs>
+    <ellipse cx="200" cy="505" rx="120" ry="10" fill="currentColor" opacity=".12"/>
+    <rect x="90" y="20" width="220" height="470" rx="34" fill="#0b0b0c"/><rect x="92" y="22" width="216" height="466" rx="32" fill="none" stroke="#5a5a5e" stroke-width="1.5"/>
+    <rect x="102" y="44" width="196" height="420" rx="18" fill="url(#g)"/>
+    <rect x="175" y="30" width="50" height="7" rx="3.5" fill="#2a2a2d"/>
+    <text x="200" y="98" fill="#fff" font-size="40" font-weight="700" text-anchor="middle">10:30</text>
+    <text x="200" y="124" fill="#b4b4b8" font-size="15" text-anchor="middle">czwartek, 3 grudnia</text>
+    <g font-size="13" fill="#fff" text-anchor="middle">
+      <rect x="122" y="300" width="60" height="60" rx="16" fill="#fff"/><path d="M140 318c4 12 12 20 24 24l6-6-8-6-4 3c-4-2-7-5-9-9l3-4-6-8z" fill="#111"/>
+      <rect x="218" y="300" width="60" height="60" rx="16" fill="#fff"/><rect x="234" y="318" width="28" height="20" rx="6" fill="#111"/><path d="M240 338l-4 8 10-8z" fill="#111"/>
+      <rect x="122" y="380" width="60" height="60" rx="16" fill="#fff"/><rect x="136" y="397" width="32" height="24" rx="5" fill="#111"/><circle cx="152" cy="409" r="7" fill="#fff"/>
+      <rect x="218" y="380" width="60" height="60" rx="16" fill="#fff"/><circle cx="248" cy="410" r="16" fill="none" stroke="#111" stroke-width="4"/><path d="M232 410h32M248 394c-8 10-8 22 0 32M248 394c8 10 8 22 0 32" stroke="#111" stroke-width="3" fill="none"/>
+    </g>
+    <g font-size="17" font-weight="700" fill="currentColor">
+      <line x1="122" y1="330" x2="64" y2="300" stroke="currentColor" stroke-width="1"/><text x="60" y="292" text-anchor="end">Telefon</text>
+      <line x1="278" y1="330" x2="336" y2="300" stroke="currentColor" stroke-width="1"/><text x="340" y="292">Wiadomości</text>
+      <line x1="122" y1="410" x2="64" y2="440" stroke="currentColor" stroke-width="1"/><text x="60" y="458" text-anchor="end">Aparat</text>
+      <line x1="278" y1="410" x2="336" y2="440" stroke="currentColor" stroke-width="1"/><text x="340" y="458">Internet</text>
+    </g>
+  </svg>
+</div></div>
+
+<nav class="band menu" aria-label="Działy poradnika"><div class="wrap">
+  <h2>Czego chcesz się dziś nauczyć?</h2>
+  <div class="tiles">
+    <a href="#smartfon">Pierwsze kroki<span>ekran dotykowy, ładowanie, większe litery</span></a>
+    <a href="#rozmowy">Dzwonienie i SMS<span>rozmowy, kontakty, wiadomości</span></a>
+    <a href="#rodzina">Rozmowy wideo<span>widzieć wnuki na ekranie</span></a>
+    <a href="#internet">Internet<span>szukanie informacji, strony</span></a>
+    <a href="#poczta">Poczta e-mail<span>czytanie i pisanie listów</span></a>
+    <a href="#bezpieczenstwo">Bezpieczeństwo<span>jak nie dać się oszukać</span></a>
+    <a href="#quiz">Sprawdź się<span>krótki quiz o oszustwach</span></a>
+    <a href="#slowniczek">Słowniczek<span>trudne słowa po polsku</span></a>
+  </div>
+</div></nav>
+
+<section class="band" id="smartfon"><div class="wrap">
+  <h2>Pierwsze kroki ze smartfonem</h2>
+  <p class="intro">Smartfon to telefon z dużym ekranem, którego dotykamy palcem. Nie ma na nim wielu przycisków – wszystko robimy, dotykając obrazków (ikon).</p>
+  <details><summary>Jak włączyć i wyłączyć telefon</summary><div class="body"><ol class="steps">
+    <li>Znajdź przycisk na <b>bocznej krawędzi</b> telefonu (zwykle po prawej stronie).</li>
+    <li>Aby włączyć: przytrzymaj go przez ok. 3 sekundy, aż ekran się zaświeci.</li>
+    <li>Aby wyłączyć: przytrzymaj ten sam przycisk, a na ekranie dotknij napisu <b>Wyłącz</b>. W iPhonie przytrzymaj boczny przycisk razem z przyciskiem głośności i przesuń suwak.</li>
+    <li>Krótkie naciśnięcie tylko <b>wygasza ekran</b> – telefon dalej działa i odbiera połączenia.</li>
+  </ol></div></details>
+  <details><summary>Jak dotykać ekranu – 4 ruchy palcem</summary><div class="body"><ol class="steps">
+    <li><b>Dotknięcie</b> – krótko stuknij palcem w ikonę, żeby ją otworzyć. Nie trzeba mocno naciskać.</li>
+    <li><b>Przesunięcie</b> – połóż palec i przeciągnij w górę lub w dół, żeby przewinąć tekst (jak przesuwanie kartki).</li>
+    <li><b>Przytrzymanie</b> – dotknij i trzymaj palec ok. 2 sekundy. Pojawią się dodatkowe opcje.</li>
+    <li><b>Rozsunięcie dwóch palców</b> – połóż dwa palce na zdjęciu i rozsuń je, żeby je powiększyć. Zsuń, żeby pomniejszyć.</li>
+  </ol><p class="tip">Zgubiłeś się? Szukaj na dole ekranu <b>strzałki w lewo</b> (cofnij) lub <b>kółka/kreski</b> (powrót do ekranu głównego). W iPhonie przesuń palcem od samego dołu ekranu w górę.</p></div></details>
+  <details><summary>Jak ładować telefon</summary><div class="body"><ol class="steps">
+    <li>Włóż wtyczkę ładowarki do gniazdka, a kabel – do otworu na dole telefonu.</li>
+    <li>Na ekranie pojawi się błyskawica lub procenty – to znak, że telefon się ładuje.</li>
+    <li>Najlepiej ładować wieczorem, przy łóżku. Pełna bateria wystarcza zwykle na cały dzień.</li>
+  </ol></div></details>
+  <details><summary>Jak powiększyć litery w telefonie</summary><div class="body"><ol class="steps">
+    <li>Znajdź ikonę z kołem zębatym – <b>Ustawienia</b> – i dotknij jej.</li>
+    <li><b>Android</b> (np. Samsung, Xiaomi, Motorola): wybierz <b>Wyświetlacz</b>, potem <b>Rozmiar czcionki</b> lub <b>Rozmiar i styl czcionki</b>.</li>
+    <li><b>iPhone</b>: wybierz <b>Ekran i jasność</b>, potem <b>Wielkość tekstu</b>.</li>
+    <li>Przesuń suwak w prawo, aż litery będą wygodne do czytania.</li>
+  </ol><p class="tip">Nazwy mogą się trochę różnić w zależności od telefonu. Jeśli nie możesz znaleźć opcji, w Ustawieniach u góry jest lupka – wpisz słowo „czcionka” lub „tekst”.</p></div></details>
+</div></section>
+
+<section class="band" id="rozmowy"><div class="wrap">
+  <h2>Dzwonienie i SMS</h2>
+  <details><summary>Jak zadzwonić</summary><div class="body"><ol class="steps">
+    <li>Dotknij zielonej ikony ze <b>słuchawką</b> (Telefon).</li>
+    <li>Wybierz <b>Kontakty</b> i dotknij imienia osoby – albo wybierz <b>Klawiaturę</b> i wpisz numer.</li>
+    <li>Dotknij zielonej słuchawki, żeby zadzwonić.</li>
+    <li>Aby zakończyć rozmowę, dotknij <b>czerwonej słuchawki</b>.</li>
+  </ol></div></details>
+  <details><summary>Jak odebrać połączenie</summary><div class="body"><ol class="steps">
+    <li>Gdy telefon dzwoni, na ekranie widać zieloną i czerwoną słuchawkę.</li>
+    <li>Dotknij zielonej słuchawki albo <b>przesuń ją palcem</b> (w niektórych telefonach trzeba przesunąć).</li>
+    <li>Czerwona słuchawka odrzuca połączenie.</li>
+  </ol><p class="tip">Rozmówcę słabo słychać? Naciśnij przycisk głośności na boku telefonu (górny – głośniej). Możesz też dotknąć ikony <b>głośnika</b>, aby rozmawiać bez przykładania telefonu do ucha.</p></div></details>
+  <details><summary>Jak zapisać nowy numer w kontaktach</summary><div class="body"><ol class="steps">
+    <li>Otwórz <b>Telefon</b> lub <b>Kontakty</b>.</li>
+    <li>Dotknij znaku <b>+</b> (dodaj).</li>
+    <li>Wpisz imię i nazwisko, a niżej numer telefonu.</li>
+    <li>Dotknij <b>Zapisz</b> (czasem jest to znaczek ✓ w rogu).</li>
+  </ol></div></details>
+  <details><summary>Jak wysłać SMS</summary><div class="body"><ol class="steps">
+    <li>Dotknij ikony <b>Wiadomości</b> (dymek).</li>
+    <li>Dotknij przycisku nowej wiadomości (ołówek lub dymek z plusem).</li>
+    <li>Wpisz imię osoby z kontaktów albo jej numer.</li>
+    <li>Dotknij pola na dole ekranu – pojawi się klawiatura. Napisz wiadomość.</li>
+    <li>Dotknij strzałki <b>Wyślij</b>.</li>
+  </ol><p class="tip">Nie lubisz pisać? Na klawiaturze jest ikonka <b>mikrofonu</b>. Dotknij jej i powiedz wiadomość na głos – telefon sam ją zapisze.</p></div></details>
+</div></section>
+
+<section class="band" id="rodzina"><div class="wrap">
+  <h2>Rozmowy wideo z rodziną</h2>
+  <p class="intro">Rozmowa wideo to rozmowa, w której widzicie się nawzajem na ekranie – za darmo, przez internet. Najpopularniejsza aplikacja do tego to <b>WhatsApp</b>.</p>
+  <details><summary>Jak zainstalować WhatsApp</summary><div class="body"><ol class="steps">
+    <li>Otwórz sklep z aplikacjami: <b>Sklep Play</b> (Android) lub <b>App Store</b> (iPhone). Aplikacje WhatsApp są darmowe.</li>
+    <li>U góry dotknij pola wyszukiwania i wpisz <b>WhatsApp</b>.</li>
+    <li>Dotknij <b>Zainstaluj</b> (lub <b>Pobierz</b>) i poczekaj chwilę.</li>
+    <li>Otwórz aplikację, podaj swój numer telefonu i wpisz kod, który przyjdzie SMS-em.</li>
+  </ol><p class="tip">To dobry moment, by poprosić o pomoc wnuka lub sąsiada – instalację robi się tylko raz.</p></div></details>
+  <details><summary>Jak zadzwonić z obrazem</summary><div class="body"><ol class="steps">
+    <li>Otwórz <b>WhatsApp</b> i dotknij imienia osoby na liście rozmów.</li>
+    <li>U góry ekranu dotknij ikony <b>kamery</b>.</li>
+    <li>Trzymaj telefon przed twarzą – na ekranie zobaczysz rozmówcę, a w małym okienku siebie.</li>
+    <li>Aby zakończyć, dotknij <b>czerwonej słuchawki</b>.</li>
+  </ol></div></details>
+  <details><summary>Jak zrobić i wysłać zdjęcie</summary><div class="body"><ol class="steps">
+    <li>Otwórz <b>Aparat</b> i skieruj telefon na to, co chcesz sfotografować.</li>
+    <li>Dotknij dużego, okrągłego przycisku na dole ekranu.</li>
+    <li>Zdjęcia znajdziesz w aplikacji <b>Galeria</b> lub <b>Zdjęcia</b>.</li>
+    <li>Aby wysłać: otwórz zdjęcie, dotknij <b>Udostępnij</b> (ikonka z trzema kropkami połączonymi kreskami albo kwadrat ze strzałką) i wybierz WhatsApp lub Wiadomości.</li>
+  </ol></div></details>
+</div></section>
+
+<section class="band" id="internet"><div class="wrap">
+  <h2>Internet – jak szukać informacji</h2>
+  <p class="intro">Do oglądania stron internetowych służy <b>przeglądarka</b>. W telefonie to zwykle <b>Chrome</b> (kolorowe kółko) albo <b>Safari</b> (kompas w iPhonie).</p>
+  <details><summary>Jak coś wyszukać</summary><div class="body"><ol class="steps">
+    <li>Otwórz przeglądarkę.</li>
+    <li>Dotknij długiego pola na górze (lub dole) ekranu.</li>
+    <li>Wpisz zwykłymi słowami, czego szukasz, np. <b>pogoda Kraków jutro</b> albo <b>przepis na pierogi</b>.</li>
+    <li>Dotknij <b>Szukaj</b> lub strzałki na klawiaturze.</li>
+    <li>Pojawi się lista wyników. Dotknij niebieskiego tytułu, żeby otworzyć stronę. Strzałka w lewo wraca do listy.</li>
+  </ol><p class="tip">Wyniki oznaczone słowem <b>„Sponsorowane”</b> to reklamy. Lepiej wybierać wyniki pod nimi.</p></div></details>
+  <details><summary>Jak rozpoznać bezpieczną stronę</summary><div class="body"><ol class="steps">
+    <li>Spójrz na adres strony u góry. Przy adresie powinna być <b>kłódka</b> lub adres zaczyna się od <b>https</b>.</li>
+    <li>Sprawdź, czy nazwa się zgadza – oszuści robią strony z literówkami, np. <b>allegr0</b> zamiast <b>allegro</b>.</li>
+    <li>Do banku wchodź zawsze przez <b>aplikację banku</b> albo wpisując adres samodzielnie – nigdy przez link z SMS-a lub e-maila.</li>
+  </ol><p class="warn">Kłódka oznacza tylko, że połączenie jest szyfrowane. Oszuści też potrafią ją mieć – dlatego zawsze sprawdzaj dokładnie adres.</p></div></details>
+</div></section>
+
+<section class="band" id="poczta"><div class="wrap">
+  <h2>Poczta e-mail</h2>
+  <p class="intro">E-mail to list wysyłany przez internet. Adres e-mail zawsze ma w środku znak <b>@</b> (czytamy „małpa”), np. <b>jan.kowalski@poczta.pl</b>.</p>
+  <details><summary>Jak przeczytać wiadomość</summary><div class="body"><ol class="steps">
+    <li>Otwórz aplikację poczty (np. <b>Gmail</b> – czerwono-białe „M”).</li>
+    <li>Na liście pogrubione wiadomości to te jeszcze nieprzeczytane.</li>
+    <li>Dotknij wiadomości, żeby ją otworzyć. Strzałka w lewo wraca do listy.</li>
+  </ol></div></details>
+  <details><summary>Jak napisać e-mail</summary><div class="body"><ol class="steps">
+    <li>Dotknij przycisku <b>Utwórz</b> (ołówek).</li>
+    <li>W polu <b>Do</b> wpisz adres e-mail odbiorcy.</li>
+    <li>W polu <b>Temat</b> napisz krótko, o czym jest list, np. „Zdjęcia z działki”.</li>
+    <li>Niżej napisz treść listu.</li>
+    <li>Chcesz dołączyć zdjęcie? Dotknij <b>spinacza</b> i wybierz zdjęcie.</li>
+    <li>Dotknij strzałki <b>Wyślij</b>.</li>
+  </ol></div></details>
+</div></section>
+
+<section class="band" id="bezpieczenstwo"><div class="wrap">
+  <h2>Bezpieczeństwo – jak nie dać się oszukać</h2>
+  <p class="intro">Oszuści często podszywają się pod rodzinę, bank, policję lub firmę kurierską. Działają szybko i straszą. Najlepsza obrona: <b>zatrzymaj się, rozłącz i sprawdź</b>.</p>
+  <div class="rules">
+    <div class="rule"><b>Nigdy nie podawaj kodów</b>Kodu BLIK, kodu z SMS-a, PIN-u ani hasła nie podaje się nikomu – nawet „pracownikowi banku” czy „policjantowi”.</div>
+    <div class="rule"><b>Nie klikaj w linki z SMS-ów</b>„Dopłać 1 zł do paczki”, „Twoje konto zostanie zablokowane” – to typowe oszustwa.</div>
+    <div class="rule"><b>Pośpiech to sygnał alarmowy</b>Prawdziwy bank ani policja nie każą działać „natychmiast” i nie odbierają pieniędzy osobiście.</div>
+    <div class="rule"><b>Oddzwoń sam</b>Rozłącz się i zadzwoń do rodziny lub banku na numer, który znasz (np. z odwrotu karty).</div>
+  </div>
+  <details><summary>Oszustwo „na wnuczka” lub „na policjanta”</summary><div class="body">
+    <p>Ktoś dzwoni i mówi: „Babciu, miałem wypadek, potrzebuję pieniędzy” albo „Tu policja, pomóż nam złapać przestępcę”. Potem przychodzi „kolega” po gotówkę albo prosi o przelew lub kod BLIK.</p>
+    <ol class="steps">
+      <li>Rozłącz się – to nie jest niegrzeczne.</li>
+      <li>Zadzwoń do wnuka lub córki na <b>numer, który masz zapisany</b>.</li>
+      <li>W razie wątpliwości zadzwoń pod <b>112</b>. Prawdziwa policja nigdy nie prosi o przekazanie pieniędzy.</li>
+    </ol></div></details>
+  <details><summary>Fałszywe SMS-y i e-maile</summary><div class="body">
+    <p>Wyglądają jak wiadomość od kuriera, banku, elektrowni lub urzędu. Zawierają link i namawiają do pilnej zapłaty lub „potwierdzenia danych”.</p>
+    <ol class="steps">
+      <li>Nie dotykaj linku i nie odpowiadaj.</li>
+      <li>Podejrzany SMS możesz bezpłatnie przesłać dalej na numer <b>8080</b> – to zespół CERT Polska, który blokuje fałszywe strony.</li>
+      <li>Potem po prostu usuń wiadomość.</li>
+    </ol></div></details>
+  <details><summary>Hasła i aktualizacje</summary><div class="body"><ol class="steps">
+    <li>Hasło powinno być długie – najlepiej kilka słów, np. <b>ZielonyKotJemyPierogi7</b>. Nie używaj daty urodzenia.</li>
+    <li>Do banku i poczty używaj <b>różnych</b> haseł.</li>
+    <li>Hasła możesz zapisać w zeszycie trzymanym w domu – ale nie na karteczce przy telefonie.</li>
+    <li>Gdy telefon prosi o <b>aktualizację</b> z Ustawień, zgódź się – to łatki bezpieczeństwa. Zrób to w domu, przy ładowarce i Wi-Fi.</li>
+  </ol></div></details>
+</div></section>
+
+<section class="band" id="quiz"><div class="wrap">
+  <h2>Sprawdź się: oszustwo czy nie?</h2>
+  <p class="intro">Przeczytaj sytuację i wybierz odpowiedź.</p>
+  <div class="quiz" aria-live="polite">
+    <p class="count" id="qn"></p>
+    <p class="q" id="qt"></p>
+    <div class="qa"><button id="b1">To oszustwo</button><button id="b2">To bezpieczne</button></div>
+    <div class="res" id="qr"><b id="qv"></b><p id="qe"></p></div>
+    <div class="qa"><button id="next" hidden>Następne pytanie</button></div>
+  </div>
+</div></section>
+
+<section class="band" id="slowniczek"><div class="wrap">
+  <h2>Słowniczek trudnych słów</h2>
+  <dl id="dict"></dl>
+</div></section>
+
+<section class="band" id="pomoc"><div class="wrap">
+  <h2>Gdzie szukać pomocy</h2>
+  <div class="help">
+    <div class="card"><div class="big">112</div><p>Numer alarmowy – policja, pogotowie, straż pożarna. Działa z każdego telefonu, bezpłatnie.</p></div>
+    <div class="card"><div class="big">8080</div><p>Tu prześlij podejrzany SMS (CERT Polska). Zgłoszenie jest bezpłatne.</p></div>
+    <div class="card"><div class="big" style="font-size:1.6rem">Twój bank</div><p>Numer infolinii jest na odwrocie karty płatniczej. Zadzwoń, jeśli ktoś wyłudził od Ciebie kod lub dane.</p></div>
+    <div class="card"><div class="big" style="font-size:1.6rem">Rodzina</div><p>Pytanie o pomoc to nic złego. Wnuki chętnie pokażą – wystarczy poprosić o 15 minut.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><b>Internet bez strachu</b> by Jakub Małek i Radek Hojdak, klasa 3b – projekt społeczny. Nazwy przycisków mogą się nieco różnić w zależności od modelu telefonu.</div></footer>
+
+<script>
+{
+const root=document.documentElement;
+const btns=[...document.querySelectorAll('[data-fs]')];
+const setFs=v=>{root.style.setProperty('--fs',v+'px');btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.fs==v));try{localStorage.setItem('fs',v)}catch(e){}};
+btns.forEach(b=>b.addEventListener('click',()=>setFs(b.dataset.fs)));
+let saved='20';try{saved=localStorage.getItem('fs')||'20'}catch(e){}
+setFs(saved);
+const sws=[...document.querySelectorAll('[data-m]')];
+const setM=m=>{if(m==='grafit')root.removeAttribute('data-motyw');else root.setAttribute('data-motyw',m);sws.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));try{localStorage.setItem('motyw',m)}catch(e){}};
+sws.forEach(b=>b.addEventListener('click',()=>setM(b.dataset.m)));
+let sm='grafit';try{sm=localStorage.getItem('motyw')||'grafit'}catch(e){}
+setM(sm);
+
+const Q=[
+ ["Dostajesz SMS: „Twoja paczka czeka. Dopłać 1,50 zł za dostawę: [link]”.",1,"Kurierzy nie proszą o dopłaty przez link w SMS-ie. To popularne oszustwo – możesz przesłać taki SMS na 8080."],
+ ["Dzwoni „pracownik banku” i prosi, żebyś podał kod, który właśnie przyszedł SMS-em.",1,"Bank nigdy nie prosi o kody z SMS-ów ani o kod BLIK. Rozłącz się i zadzwoń na numer z odwrotu karty."],
+ ["Telefon pokazuje komunikat w Ustawieniach: „Dostępna aktualizacja systemu”.",0,"Aktualizacje z Ustawień telefonu są bezpieczne i potrzebne – poprawiają bezpieczeństwo."],
+ ["Wnuczek pisze z nowego numeru: „Zgubiłem telefon, pilnie wyślij mi kod BLIK”.",1,"Klasyczne oszustwo. Zadzwoń do wnuczka na jego stary, znany Ci numer i zapytaj."],
+ ["Sama otwierasz aplikację banku i sprawdzasz stan konta.",0,"Tak jest bezpiecznie – sam wybrałeś aplikację, nikt Cię do tego nie namawiał linkiem."],
+ ["Wyskakuje okienko: „Gratulacje! Wygrałeś nowy telefon. Podaj numer karty, aby opłacić wysyłkę”.",1,"Nikt nie rozdaje nagród za podanie numeru karty. Zamknij stronę."]
+];
+let i=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+const show=()=>{answered=false;$('qn').textContent=`Pytanie ${i+1} z ${Q.length}`;$('qt').textContent=Q[i][0];$('qr').className='res';$('next').hidden=true;$('b1').hidden=$('b2').hidden=false};
+const answer=a=>{if(answered)return;answered=true;const ok=a===Q[i][1];if(ok)score++;$('qr').className='res '+(ok?'ok':'bad');$('qv').textContent=ok?'Dobrze!':'Niestety nie.';$('qe').textContent=Q[i][2];$('next').hidden=false;$('next').textContent=i<Q.length-1?'Następne pytanie':'Zobacz wynik'};
+$('b1').addEventListener('click',()=>answer(1));
+$('b2').addEventListener('click',()=>answer(0));
+$('next').addEventListener('click',()=>{
+  if(i<Q.length-1){i++;show();return}
+  if($('next').dataset.done){i=0;score=0;delete $('next').dataset.done;show();return}
+  $('qn').textContent='Koniec quizu';$('qt').textContent=`Twój wynik: ${score} z ${Q.length}. ${score===Q.length?'Brawo, oszuści nie mają szans!':'Warto jeszcze raz przeczytać dział o bezpieczeństwie.'}`;
+  $('b1').hidden=$('b2').hidden=true;$('qr').className='res';$('next').textContent='Zacznij od nowa';$('next').dataset.done='1'});
+show();
+
+const D=[
+ ["Aplikacja","Program w telefonie, np. do zdjęć, pogody czy rozmów. Otwiera się ją, dotykając ikony."],
+ ["Ikona","Mały obrazek na ekranie, który otwiera aplikację."],
+ ["Wi-Fi","Bezprzewodowy internet w domu. Dzięki niemu telefon łączy się z internetem bez kabla."],
+ ["Przeglądarka","Aplikacja do oglądania stron internetowych, np. Chrome lub Safari."],
+ ["Link","Podkreślony lub niebieski napis, który po dotknięciu otwiera inną stronę."],
+ ["Hasło","Tajne słowo, którym otwierasz swoje konto. Znasz je tylko Ty."],
+ ["Pobierz / zainstaluj","Przenieś aplikację ze sklepu na swój telefon."],
+ ["Powiadomienie","Krótka informacja na górze ekranu, np. o nowej wiadomości."],
+ ["Załącznik","Plik (np. zdjęcie) dołączony do e-maila. Oznaczany spinaczem."],
+ ["Zrzut ekranu","Zdjęcie tego, co widać na ekranie. Zwykle: jednocześnie przycisk boczny i ciszej."],
+ ["BLIK","6-cyfrowy kod z aplikacji banku do płacenia. Ważny tylko 2 minuty – nigdy go nikomu nie podawaj."],
+ ["Aktualizacja","Ulepszenie aplikacji lub telefonu, często poprawiające bezpieczeństwo."]
+];
+$('dict').innerHTML=D.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('');
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
