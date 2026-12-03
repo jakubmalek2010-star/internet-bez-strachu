@@ -1,7 +1,7 @@
 # Internet bez strachu
 
 Poradnik dla seniorów: jak korzystać ze smartfona i internetu krok po kroku.
-Autorzy: **Jakub Małek i Radek Hojdak, klasa 3b** – projekt społeczny.
+Autorzy: **Jakub Małek, Radek Hojdak i Franek Moczarski, klasa 3b** – projekt społeczny.
 
 ## Adres strony
 

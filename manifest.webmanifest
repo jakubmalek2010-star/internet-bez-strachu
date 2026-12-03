@@ -1,7 +1,7 @@
 {
   "name": "Internet bez strachu",
   "short_name": "Bez strachu",
-  "description": "Poradnik dla seniorów: smartfon i internet krok po kroku. Jakub Małek i Radek Hojdak, 3b – projekt społeczny.",
+  "description": "Poradnik dla seniorów: smartfon i internet krok po kroku. Jakub Małek, Radek Hojdak i Franek Moczarski, 3b – projekt społeczny.",
   "lang": "pl",
   "start_url": "./",
   "scope": "./",
