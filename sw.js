@@ -1,5 +1,5 @@
 // Pamięć strony na telefonie – dzięki temu otwiera się bez internetu.
-const V = "ibs-v1";
+const V = "ibs-v2";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 const CDN = /^(fonts\.googleapis\.com|fonts\.gstatic\.com)$/;
 
